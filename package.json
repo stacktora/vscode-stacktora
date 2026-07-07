@@ -1,0 +1,51 @@
+{
+  "name": "stacktora",
+  "displayName": "Stacktora",
+  "description": "Live company-policy validation for stacktora.json — inline diagnostics against company.stacktora.json, right in the editor.",
+  "version": "0.1.0",
+  "publisher": "stacktora",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Linters", "Other"],
+  "keywords": ["stacktora", "json schema", "policy", "audit"],
+  "activationEvents": [
+    "workspaceContains:**/stacktora.json",
+    "onLanguage:json"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "stacktora.runAudit",
+        "title": "Stacktora: Run Company Policy Audit"
+      }
+    ],
+    "configuration": {
+      "title": "Stacktora",
+      "properties": {
+        "stacktora.companyManifest": {
+          "type": "string",
+          "default": "company.stacktora.json",
+          "description": "Path (relative to workspace root) to the company policy file to audit stacktora.json against."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "esbuild src/extension.js --bundle --outfile=dist/extension.js --external:vscode --external:jsonc-parser --platform=node --format=cjs --minify",
+    "test": "node --test test/extension.test.js"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.23.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stacktora/vscode-stacktora"
+  }
+}
